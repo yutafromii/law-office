@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>お問い合わせ｜〇〇法律事務所</title>
+  <meta name="description" content="〇〇法律事務所へのお問い合わせフォーム。初回相談45分無料。オンライン相談（Zoom/Teams）対応。会社設立・契約書・相続・顧問など広くご相談いただけます。" />
+
+  <!-- OGP -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="お問い合わせ｜〇〇法律事務所">
+  <meta property="og:description" content="初回相談45分無料。オンライン相談対応。">
+  <meta property="og:image" content="images/ogp-law.jpg">
+  <meta property="og:url" content="contact.html">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;700&family=Inter:wght@400;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#F6F7FB', 100: '#EDEFF7', 200: '#D3D8EA', 300: '#AEB8D7', 400: '#7C92C2',
+              500: '#1E3A8A', 600: '#1A2F70', 700: '#15265B', 800: '#101E47', 900: '#0B1534'
+            },
+            accent: { 50: '#FFF8E6', 200: '#F6E4B2', 400: '#E5C971', 600: '#D4AF37' }
+          },
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'], serif: ['Noto Serif JP', 'serif'] },
+          boxShadow: { soft: '0 12px 40px rgba(2,6,23,.08)' }
+        }
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer base {
+      html{scroll-behavior:smooth}
+      body{@apply font-serif text-slate-800}
+    }
+    @layer components {
+      .container-1100{@apply max-w-[1100px] mx-auto px-6}
+      .h2{@apply text-2xl md:text-3xl font-semibold tracking-wide}
+      .lead{@apply text-[15px] md:text-base text-slate-600 leading-relaxed}
+      .pill{@apply inline-flex items-center gap-2 text-xs font-medium text-brand-700 bg-brand-50 px-2.5 py-1 rounded-full}
+      .meta{@apply text-xs text-slate-500}
+
+      .btn{@apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded font-medium text-center transition shadow-sm}
+      .btn:hover{@apply -translate-y-0.5 shadow}
+      .btn.pressed{@apply translate-y-0 shadow-none}
+      .btn:focus-visible{@apply ring-2 ring-brand-700 ring-offset-2}
+      .btn-brand{@apply bg-brand-700 text-white hover:bg-brand-600}
+      .btn-ghost{@apply border border-slate-300 hover:bg-slate-50}
+      .card{@apply bg-white border rounded-2xl p-6 transition}
+      .card:hover{@apply -translate-y-0.5 shadow-soft}
+
+      .input{@apply w-full border rounded px-3 py-2 text-sm font-sans focus:outline-none focus:ring-2 focus:ring-brand-700}
+      .label{@apply block text-sm font-medium mb-1}
+      .error{@apply text-xs text-red-600 mt-1}
+      .field{@apply grid gap-1}
+
+      /* ナビ下線アニメ & 現在地 */
+      .nav-link{@apply relative transition-colors}
+      .nav-link::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;@apply bg-brand-700 transition-all}
+      .nav-link:hover::after{width:100%}
+      .nav-link.is-active{@apply text-brand-700 font-semibold}
+      .nav-link.is-active::after{width:100%}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Skip link -->
+  <a href="#main"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 bg-slate-900 text-white px-3 py-2 rounded">本文へスキップ</a>
+
+  <!-- Top bar -->
+  <div class="bg-brand-900 text-white text-xs">
+    <div class="container-1100 py-2 flex flex-wrap items-center justify-between gap-3">
+      <div class="opacity-90">平日 9:00–18:00 / オンライン面談可</div>
+      <div class="flex items-center gap-4">
+        <a href="tel:0312345678" class="inline-flex items-center gap-2 hover:opacity-90">TEL 03-1234-5678</a>
+        <a href="#form" class="btn btn-ghost bg-white/5 border-white/20 text-white">無料相談予約</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-white/85 backdrop-blur border-b">
+    <div class="container-1100 h-16 flex items-center justify-between">
+      <a href="index.html" class="font-bold tracking-wide text-brand-800">〇〇法律事務所</a>
+      <button class="md:hidden p-2" aria-label="メニューを開く" data-menu-btn>☰</button>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-sans" data-menu>
+        <a href="services.html" class="nav-link">業務内容</a>
+        <a href="cases.html" class="nav-link">事例</a>
+        <a href="about.html" class="nav-link">事務所概要</a>
+        <a href="contact.html" class="btn btn-brand">お問い合わせ</a>
+      </nav>
+    </div>
+    <div class="md:hidden hidden border-t" data-drawer>
+      <div class="px-6 py-4 flex flex-col gap-3 text-sm">
+        <a href="services.html" class="py-1">業務内容</a>
+        <a href="cases.html" class="py-1">事例</a>
+        <a href="about.html" class="py-1">事務所概要</a>
+        <a href="contact.html" class="py-2 rounded bg-brand-700 text-white text-center">お問い合わせ</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="bg-gradient-to-br from-brand-50 via-white to-white">
+      <div class="container-1100 py-12 md:py-16">
+        <nav class="text-sm text-slate-500"><a href="index.html" class="hover:underline">ホーム</a> / お問い合わせ</nav>
+        <div class="mt-6 grid md:grid-cols-2 gap-10 items-center">
+          <div>
+            <span class="pill">CONTACT</span>
+            <h1 class="mt-3 text-3xl md:text-5xl font-semibold leading-tight">お問い合わせ</h1>
+            <p class="mt-4 lead">初回相談は <b>45分まで無料</b>。オンライン（Zoom/Teams）にも対応。お急ぎの方は <a href="tel:0312345678"
+                class="underline decoration-accent-600 decoration-2">03-1234-5678</a> まで。</p>
+            <ul class="mt-4 text-sm text-slate-700 list-disc pl-5 space-y-1">
+              <li>対応分野：会社設立・登記／契約書／相続・遺言／労務／顧問</li>
+              <li>受付時間：平日 9:00–18:00（予約で時間外も可）</li>
+              <li>秘密は厳守。NDA の締結も可能です。</li>
+            </ul>
+          </div>
+          <figure class="aspect-[4/3] rounded-2xl overflow-hidden border shadow-soft">
+            <img src="images/contact-hero.jpg" alt="オンライン相談のイメージ" class="w-full h-full object-cover" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Form -->
+    <section class="container-1100 py-12 md:py-16" id="form">
+      <div class="grid md:grid-cols-3 gap-8 items-start">
+        <!-- left: form -->
+        <form action="thanks.html" method="post" class="md:col-span-2 card" id="contactForm" novalidate>
+          <h2 class="text-xl font-semibold">ご相談内容の入力</h2>
+          <p class="mt-1 meta">※ <span class="text-red-600">*</span> は必須</p>
+
+          <!-- honeypot -->
+          <div class="hidden">
+            <label>ご希望の部署（未入力のまま送信してください）</label>
+            <input type="text" name="department" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="mt-6 grid md:grid-cols-2 gap-4">
+            <div class="field">
+              <label for="name" class="label">お名前 <span class="text-red-600">*</span></label>
+              <input id="name" name="name" type="text" class="input" autocomplete="name" required />
+              <p class="error" data-error-for="name" hidden>お名前を入力してください。</p>
+            </div>
+
+            <div class="field">
+              <label for="email" class="label">メールアドレス <span class="text-red-600">*</span></label>
+              <input id="email" name="email" type="email" class="input" autocomplete="email" inputmode="email"
+                required />
+              <p class="error" data-error-for="email" hidden>正しいメールアドレスを入力してください。</p>
+            </div>
+
+            <div class="field">
+              <label for="tel" class="label">電話番号</label>
+              <input id="tel" name="tel" type="tel" class="input" autocomplete="tel" inputmode="tel"
+                pattern="^[0-9\\-+()\\s]{8,}$" placeholder="例）03-1234-5678" />
+              <p class="error" data-error-for="tel" hidden>電話番号の形式をご確認ください。</p>
+            </div>
+
+            <div class="field">
+              <label for="topic" class="label">ご相談種別 <span class="text-red-600">*</span></label>
+              <select id="topic" name="topic" class="input" required>
+                <option value="" selected disabled>選択してください</option>
+                <option>会社設立・登記</option>
+                <option>契約書（作成/レビュー/交渉）</option>
+                <option>相続・遺言・家族信託</option>
+                <option>労務（就業規則/トラブル）</option>
+                <option>顧問契約</option>
+                <option>その他</option>
+              </select>
+              <p class="error" data-error-for="topic" hidden>ご相談種別を選択してください。</p>
+            </div>
+
+            <div class="field">
+              <span class="label">ご希望の相談方法</span>
+              <div class="flex flex-wrap gap-4 text-sm font-sans">
+                <label class="inline-flex items-center gap-2"><input type="radio" name="method" value="来所"
+                    class="accent-brand-700" checked />来所</label>
+                <label class="inline-flex items-center gap-2"><input type="radio" name="method" value="オンライン"
+                    class="accent-brand-700" />オンライン（Zoom/Teams）</label>
+                <label class="inline-flex items-center gap-2"><input type="radio" name="method" value="どちらでも"
+                    class="accent-brand-700" />どちらでも</label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label">ご希望日時</label>
+              <div class="grid grid-cols-2 gap-2">
+                <input type="date" name="preferred_date" class="input" />
+                <input type="time" name="preferred_time" class="input" />
+              </div>
+              <p class="meta mt-1">※ 第2希望以降は本文にご記載ください。</p>
+            </div>
+          </div>
+
+          <div class="field mt-4">
+            <label for="message" class="label">ご相談内容 <span class="text-red-600">*</span></label>
+            <textarea id="message" name="message" rows="8" class="input" placeholder="背景・現状・期限・ご希望などをご自由にお書きください。"
+              required></textarea>
+            <p class="error" data-error-for="message" hidden>ご相談内容を入力してください。</p>
+          </div>
+
+          <div class="mt-4 grid md:grid-cols-2 gap-4">
+            <div class="field">
+              <label for="ref" class="label">当事務所を知ったきっかけ</label>
+              <select id="ref" name="ref" class="input">
+                <option>検索エンジン</option>
+                <option>ご紹介</option>
+                <option>SNS</option>
+                <option>セミナー/イベント</option>
+                <option>その他</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="files" class="label">参考資料（任意・複数可）</label>
+              <input id="files" name="files" type="file" class="input" multiple />
+              <p class="meta mt-1">※ 静的サイトのため実送信は行われません。実装時はアップロード処理を接続してください。</p>
+            </div>
+          </div>
+
+          <div class="mt-6 flex items-start gap-3">
+            <input id="agree" name="agree" type="checkbox" class="mt-1 accent-brand-700" required />
+            <label for="agree" class="text-sm">個人情報の取扱いに同意します（<a href="#"
+                class="underline decoration-slate-300 underline-offset-4 hover:decoration-brand-700">プライバシーポリシー</a>）</label>
+          </div>
+          <p class="error" data-error-for="agree" hidden>送信には同意が必要です。</p>
+
+          <div class="mt-6 flex items-center justify-between">
+            <p class="meta">このフォームは送信後 <code>thanks.html</code> に遷移します。</p>
+            <button type="submit" class="btn btn-brand" id="submitBtn" aria-live="polite">送信する</button>
+          </div>
+
+          <!-- form-level error -->
+          <div class="mt-4 hidden text-sm text-red-700 bg-red-50 border border-red-200 rounded p-3" id="formError"
+            role="alert" aria-live="assertive">
+            入力内容をご確認ください。未入力/形式不正の項目があります。
+          </div>
+        </form>
+
+        <!-- right: help -->
+        <aside class="card">
+          <h3 class="font-semibold">よくあるお問い合わせ</h3>
+          <ul class="mt-2 text-sm text-slate-700 list-disc pl-5 space-y-1">
+            <li>初回相談は 45 分まで無料です。</li>
+            <li>オンライン面談（Zoom/Teams）に対応しています。</li>
+            <li>機密は厳守します。必要に応じ NDA 締結可。</li>
+          </ul>
+          <div class="mt-6">
+            <h4 class="font-semibold">お急ぎの方</h4>
+            <p class="mt-1 text-sm text-slate-600">電話：<a href="tel:0312345678" class="link-ux">03-1234-5678</a>（平日
+              9:00–18:00）</p>
+          </div>
+          <div class="mt-6">
+            <h4 class="font-semibold">営業時間</h4>
+            <p class="mt-1 text-sm text-slate-600">平日 9:00–18:00 ／ 予約で時間外も可</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CTA bottom -->
+    <section class="bg-slate-50">
+      <div class="container-1100 py-10 md:py-12 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl md:text-2xl font-semibold">まずは課題をお聞かせください</h2>
+          <p class="mt-1 lead">要件が固まっていなくても問題ありません。最適な進め方をご提案します。</p>
+        </div>
+        <a href="#form" class="btn btn-brand">フォームに進む</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t">
+    <div class="container-1100 py-10 grid md:grid-cols-3 gap-8 text-sm">
+      <div>
+        <a class="font-semibold tracking-wide">〇〇法律事務所</a>
+        <p class="mt-2 text-slate-600">地域に根ざした信頼のリーガルパートナー。</p>
+      </div>
+      <nav class="grid grid-cols-2 gap-2">
+        <a href="services.html" class="hover:underline">業務内容</a>
+        <a href="cases.html" class="hover:underline">事例</a>
+        <a href="about.html" class="hover:underline">事務所概要</a>
+        <a href="contact.html" class="hover:underline">お問い合わせ</a>
+      </nav>
+      <div class="text-slate-500">© 2025 〇〇法律事務所</div>
+    </div>
+  </footer>
+
+  <!-- 共有 UI スクリプト（モバイルメニュー等） -->
+  <script src="script/ui.js"></script>
+
+  <!-- 軽量バリデーション & UX -->
+  <script>
+      (function () {
+        const form = document.getElementById('contactForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const formError = document.getElementById('formError');
+
+        function showError(id, show) {
+          const el = document.querySelector('[data-error-for="' + id + '"]');
+          if (!el) return;
+          el.hidden = !show;
+        }
+
+        function validate() {
+          let ok = true;
+          // 必須
+          ['name', 'email', 'message', 'topic', 'agree'].forEach(id => {
+            const el = document.getElementById(id) || document.querySelector('[name="' + id + '"]');
+            if (!el) return;
+            const valid = (el.type === 'checkbox') ? el.checked : !!el.value.trim();
+            showError(id, !valid);
+            if (!valid) ok = false;
+          });
+          // email 形式
+          const email = document.getElementById('email');
+          if (email && email.value && !email.checkValidity()) { showError('email', true); ok = false; }
+
+          // tel 形式
+          const tel = document.getElementById('tel');
+          if (tel && tel.value && !tel.checkValidity()) { showError('tel', true); ok = false; }
+
+          return ok;
+        }
+
+        // 入力時にエラー非表示
+        form.addEventListener('input', (e) => {
+          const t = e.target;
+          const name = t.id || t.name;
+          if (name) showError(name, false);
+        });
+
+        // 送信時
+        form.addEventListener('submit', (e) => {
+          // ハニーポット
+          const hp = form.querySelector('[name="department"]');
+          if (hp && hp.value.trim() !== '') { e.preventDefault(); return; }
+
+          if (!validate()) {
+            e.preventDefault();
+            formError.classList.remove('hidden');
+            formError.focus?.();
+            return;
+          }
+          formError.classList.add('hidden');
+          submitBtn.disabled = true;
+          submitBtn.classList.add('pressed');
+          submitBtn.textContent = '送信中…';
+        });
+
+        // 同意チェックに合わせて送信活性
+        const agree = document.getElementById('agree');
+        if (agree) {
+          const toggle = () => submitBtn.disabled = !agree.checked;
+          toggle(); agree.addEventListener('change', toggle);
+        }
+      })();
+  </script>
+</body>
+
+</html>

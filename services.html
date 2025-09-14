@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>業務内容｜〇〇法律事務所</title>
+  <meta name="description" content="法人・個人向けの業務内容。会社設立・登記、契約書作成/レビュー、相続・遺言、顧問契約の詳細、費用目安、進め方、FAQ を掲載。" />
+
+  <!-- OGP（任意） -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="業務内容｜〇〇法律事務所">
+  <meta property="og:description" content="会社設立・契約書・相続など幅広く対応。初回相談無料・オンライン面談可。">
+  <meta property="og:image" content="images/ogp-law.jpg">
+  <meta property="og:url" content="services.html">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;700&family=Inter:wght@400;500;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#F6F7FB', 100: '#EDEFF7', 200: '#D3D8EA', 300: '#AEB8D7', 400: '#7C92C2',
+              500: '#1E3A8A', 600: '#1A2F70', 700: '#15265B', 800: '#101E47', 900: '#0B1534'
+            },
+            accent: { 50: '#FFF8E6', 200: '#F6E4B2', 400: '#E5C971', 600: '#D4AF37' }
+          },
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'], serif: ['Noto Serif JP', 'serif'] },
+          boxShadow: { soft: '0 12px 40px rgba(2,6,23,.08)' }
+        }
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer base {
+      html{scroll-behavior:smooth}
+      body{@apply font-serif text-slate-800}
+    }
+    @layer components {
+      /* レイアウト/ユーティリティ */
+      .container-1100{@apply max-w-[1100px] mx-auto px-6}
+      .h2{@apply text-2xl md:text-3xl font-semibold tracking-wide}
+      .lead{@apply text-[15px] md:text-base text-slate-600 leading-relaxed}
+      .pill{@apply inline-flex items-center gap-2 text-xs font-medium text-brand-700 bg-brand-50 px-2.5 py-1 rounded-full}
+      .meta{@apply text-xs text-slate-500}
+
+      /* ボタン/カード */
+      .btn{@apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded font-medium text-center transition shadow-sm}
+      .btn:hover{@apply -translate-y-0.5 shadow}
+      .btn.pressed{@apply translate-y-0 shadow-none}
+      .btn:focus-visible{@apply ring-2 ring-brand-700 ring-offset-2}
+      .btn-brand{@apply bg-brand-700 text-white hover:bg-brand-600}
+      .btn-ghost{@apply border border-slate-300 hover:bg-slate-50}
+      .card{@apply bg-white border rounded-2xl p-6 transition}
+      .card:hover{@apply -translate-y-0.5 shadow-soft}
+
+      /* ナビ下線アニメ & 現在地 */
+      .nav-link{@apply relative transition-colors}
+      .nav-link::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;@apply bg-brand-700 transition-all}
+      .nav-link:hover::after{width:100%}
+      .nav-link.is-active{@apply text-brand-700 font-semibold}
+      .nav-link.is-active::after{width:100%}
+
+      .prose-soft p + p{@apply mt-3}
+      .badge{@apply inline-flex items-center gap-2 text-xs font-medium bg-brand-50 text-brand-700 px-2.5 py-1 rounded-full}
+      .price{@apply text-2xl font-sans font-semibold}
+      .chip{@apply inline-flex items-center px-2 py-1 rounded-full text-[11px] bg-slate-100 text-slate-600}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Skip link -->
+  <a href="#main"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 bg-slate-900 text-white px-3 py-2 rounded">本文へスキップ</a>
+
+  <!-- Top bar -->
+  <div class="bg-brand-900 text-white text-xs">
+    <div class="container-1100 py-2 flex flex-wrap items-center justify-between gap-3">
+      <div class="opacity-90">平日 9:00–18:00 / オンライン面談可</div>
+      <div class="flex items-center gap-4">
+        <a href="tel:0312345678" class="inline-flex items-center gap-2 hover:opacity-90">TEL 03-1234-5678</a>
+        <a href="contact.html" class="btn btn-ghost bg-white/5 border-white/20 text-white">無料相談予約</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-white/85 backdrop-blur border-b">
+    <div class="container-1100 h-16 flex items-center justify-between">
+      <a href="index.html" class="font-bold tracking-wide text-brand-800">〇〇法律事務所</a>
+      <button class="md:hidden p-2" aria-label="メニューを開く" data-menu-btn>☰</button>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-sans" data-menu>
+        <a href="services.html" class="nav-link is-active" aria-current="page">業務内容</a>
+        <a href="cases.html" class="nav-link">事例</a>
+        <a href="about.html" class="nav-link">事務所概要</a>
+        <a href="contact.html" class="btn btn-brand">お問い合わせ</a>
+      </nav>
+    </div>
+    <div class="md:hidden hidden border-t" data-drawer>
+      <div class="px-6 py-4 flex flex-col gap-3 text-sm">
+        <a href="services.html" class="py-1">業務内容</a>
+        <a href="cases.html" class="py-1">事例</a>
+        <a href="about.html" class="py-1">事務所概要</a>
+        <a href="contact.html" class="py-2 rounded bg-brand-700 text-white text-center">お問い合わせ</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="bg-gradient-to-br from-brand-50 via-white to-white reveal">
+      <div class="container-1100 py-12 md:py-16">
+        <nav class="text-sm text-slate-500"><a href="index.html" class="hover:underline">ホーム</a> / 業務内容</nav>
+        <div class="mt-6 grid md:grid-cols-2 gap-10 items-center">
+          <div>
+            <span class="pill">SERVICE</span>
+            <h1 class="mt-3 text-3xl md:text-5xl font-semibold leading-tight">業務内容</h1>
+            <p class="mt-4 lead">法人・個人問わず幅広い法務サービスをご提供。初回相談は45分まで無料、オンライン面談にも対応しています。</p>
+            <div class="mt-6 flex flex-wrap gap-2">
+              <span class="chip">会社設立</span><span class="chip">商業登記</span><span class="chip">契約書</span>
+              <span class="chip">顧問</span><span class="chip">相続・遺言</span>
+            </div>
+          </div>
+          <figure class="aspect-[4/3] rounded-2xl overflow-hidden border shadow-soft">
+            <img src="images/service-hero.jpg" alt="打ち合わせの様子（業務イメージ）" class="w-full h-full object-cover" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Service detail cards -->
+    <section class="container-1100 py-12 md:py-16 reveal" id="detail">
+      <h2 class="h2">提供領域</h2>
+      <p class="mt-2 lead">具体的なアウトプットとスケジュールを明確化し、意思決定を支援します。</p>
+
+      <div class="mt-8 grid md:grid-cols-2 gap-6">
+        <!-- 会社設立・登記 -->
+        <article class="card">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold text-xl">会社設立・商業登記</h3>
+            <span class="badge">法人</span>
+          </div>
+          <p class="mt-2 text-sm text-slate-600">定款作成/認証、設立登記、役員変更・本店移転など。タイトな日程にも柔軟に対応します。</p>
+          <ul class="mt-3 list-disc pl-5 text-sm text-slate-700 space-y-1">
+            <li>設立スキーム設計（合同/株式会社）</li>
+            <li>増資・新株予約権/ストックオプション</li>
+            <li>役員変更・目的変更・本店移転 等</li>
+          </ul>
+          <div class="mt-4 flex items-center justify-between">
+            <div class="price">¥110,000〜</div>
+            <a href="contact.html" class="btn btn-brand">見積り依頼</a>
+          </div>
+        </article>
+
+        <!-- 契約書 -->
+        <article class="card">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold text-xl">契約書作成・レビュー</h3>
+            <span class="badge">法人/個人</span>
+          </div>
+          <p class="mt-2 text-sm text-slate-600">取引基本、NDA、業務委託、SaaS/ライセンス等に対応。交渉を見据えた“通る文面”をご提案。</p>
+          <ul class="mt-3 list-disc pl-5 text-sm text-slate-700 space-y-1">
+            <li>ドラフト/相手案レビュー（赤入れ）</li>
+            <li>リスクと代替案の提示、交渉同席</li>
+            <li>英文明細（対応可/要見積）</li>
+          </ul>
+          <div class="mt-4 flex items-center justify-between">
+            <div class="price">¥33,000〜</div>
+            <a href="contact.html" class="btn btn-brand">見積り依頼</a>
+          </div>
+        </article>
+
+        <!-- 相続・遺言 -->
+        <article class="card">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold text-xl">相続・遺言・家族信託</h3>
+            <span class="badge">個人</span>
+          </div>
+          <p class="mt-2 text-sm text-slate-600">相続手続、遺言作成、遺産分割、家族信託。各専門家と連携し、ワンストップで支援します。</p>
+          <ul class="mt-3 list-disc pl-5 text-sm text-slate-700 space-y-1">
+            <li>戸籍収集/相続関係説明図の作成</li>
+            <li>遺言（自筆/公正証書）作成支援</li>
+            <li>不動産名義変更/金融機関手続き</li>
+          </ul>
+          <div class="mt-4 flex items-center justify-between">
+            <div class="price">¥88,000〜</div>
+            <a href="contact.html" class="btn btn-brand">見積り依頼</a>
+          </div>
+        </article>
+
+        <!-- 顧問 -->
+        <article class="card">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold text-xl">顧問契約</h3>
+            <span class="badge">法人/個人</span>
+          </div>
+          <p class="mt-2 text-sm text-slate-600">日常的な法務相談を月額で。《最短即日》でチャット/オンライン相談を開始できます。</p>
+          <ul class="mt-3 list-disc pl-5 text-sm text-slate-700 space-y-1">
+            <li>契約書レビュー/月○件まで</li>
+            <li>社内規程/コンプラ整備サポート</li>
+            <li>社内勉強会/研修の実施</li>
+          </ul>
+          <div class="mt-4 flex items-center justify-between">
+            <div class="price">¥55,000〜／月</div>
+            <a href="contact.html" class="btn btn-brand">相談する</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Price tiers -->
+    <section class="bg-slate-50 reveal">
+      <div class="container-1100 py-12 md:py-16">
+        <h2 class="h2">料金プラン（目安）</h2>
+        <p class="mt-2 lead">正式なお見積りは、ヒアリング後にご提示します。記載金額は税別・実費別です。</p>
+        <div class="mt-8 grid md:grid-cols-3 gap-6 items-stretch">
+          <article class="card flex flex-col">
+            <div class="text-sm meta">ライト</div>
+            <h3 class="mt-1 font-semibold">スポット相談</h3>
+            <div class="mt-2 price">¥15,000／30分</div>
+            <ul class="mt-3 list-disc pl-5 text-sm text-slate-700 space-y-1 flex-1">
+              <li>単発のご相談</li>
+              <li>オンライン/来所</li>
+              <li>資料レビュー可（〜5P）</li>
+            </ul>
+            <a href="contact.html" class="mt-4 btn btn-brand">予約する</a>
+          </article>
+
+          <article class="card flex flex-col">
+            <div class="text-sm meta">ベーシック</div>
+            <h3 class="mt-1 font-semibold">契約書レビュー</h3>
+            <div class="mt-2 price">¥33,000〜</div>
+            <ul class="mt-3 list-disc pl-5 text-sm text-slate-700 space-y-1 flex-1">
+              <li>赤入れ+コメント</li>
+              <li>30分オンライン解説</li>
+              <li>交渉ポイント整理</li>
+            </ul>
+            <a href="contact.html" class="mt-4 btn btn-brand">見積り依頼</a>
+          </article>
+
+          <article class="card flex flex-col">
+            <div class="text-sm meta">プロ</div>
+            <h3 class="mt-1 font-semibold">顧問（継続）</h3>
+            <div class="mt-2 price">¥55,000〜／月</div>
+            <ul class="mt-3 list-disc pl-5 text-sm text-slate-700 space-y-1 flex-1">
+              <li>チャット/オンライン相談無制限※</li>
+              <li>レビュー月○件まで</li>
+              <li>年次研修/法改正アップデート</li>
+            </ul>
+            <a href="contact.html" class="mt-4 btn btn-brand">相談する</a>
+          </article>
+        </div>
+        <p class="mt-3 meta">※合理的な範囲での上限設定あり。詳細は契約書で合意します。</p>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="container-1100 py-12 md:py-16 reveal" id="process">
+      <h2 class="h2">ご依頼の流れ</h2>
+      <ol class="mt-6 grid md:grid-cols-4 gap-4 text-sm">
+        <li class="border rounded-2xl p-4"><span class="font-semibold">1. 無料相談</span>
+          <p class="mt-1 text-slate-600">課題の整理と方向性の仮説立て。</p>
+        </li>
+        <li class="border rounded-2xl p-4"><span class="font-semibold">2. ご提案/見積</span>
+          <p class="mt-1 text-slate-600">スコープ/スケジュール/費用をご提示。</p>
+        </li>
+        <li class="border rounded-2xl p-4"><span class="font-semibold">3. 実行/レビュー</span>
+          <p class="mt-1 text-slate-600">文書作成・交渉・登記等を遂行。</p>
+        </li>
+        <li class="border rounded-2xl p-4"><span class="font-semibold">4. 振り返り/継続</span>
+          <p class="mt-1 text-slate-600">再発防止と継続サポートをご提案。</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- FAQ（ディテール/サマリーでJS不要） -->
+    <section class="bg-slate-50 reveal" id="faq">
+      <div class="container-1100 py-12 md:py-16">
+        <h2 class="h2">よくあるご質問</h2>
+        <div class="mt-6 grid md:grid-cols-2 gap-6">
+          <details class="card">
+            <summary class="font-semibold cursor-pointer">初回相談は本当に無料ですか？</summary>
+            <p class="mt-2 text-sm text-slate-600">はい、45分まで無料です。以降は30分ごとにスポット相談の料金が発生します。</p>
+          </details>
+          <details class="card">
+            <summary class="font-semibold cursor-pointer">オンライン面談は可能ですか？</summary>
+            <p class="mt-2 text-sm text-slate-600">Teams/Zoom に対応しています。資料共有も可能です。</p>
+          </details>
+          <details class="card">
+            <summary class="font-semibold cursor-pointer">秘密保持はどうなりますか？</summary>
+            <p class="mt-2 text-sm text-slate-600">弁護士職務上、守秘義務がございます。必要に応じてNDA締結も可能です。</p>
+          </details>
+          <details class="card">
+            <summary class="font-semibold cursor-pointer">料金の支払い方法は？</summary>
+            <p class="mt-2 text-sm text-slate-600">銀行振込のほか、一部クレジット決済にも対応（要事前確認）。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="bg-gradient-to-br from-white to-brand-50 reveal" id="cta">
+      <div class="container-1100 py-12 md:py-16 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+          <h2 class="h2">まずは無料相談から</h2>
+          <p class="mt-2 lead">要件が固まっていなくても大丈夫です。最適な進め方をご提案します。</p>
+        </div>
+        <div class="flex gap-3">
+          <a href="contact.html" class="btn btn-brand">お問い合わせ</a>
+          <a href="cases.html" class="btn btn-ghost">事例を見る</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t">
+    <div class="container-1100 py-10 grid md:grid-cols-3 gap-8 text-sm">
+      <div>
+        <a class="font-semibold tracking-wide">〇〇法律事務所</a>
+        <p class="mt-2 text-slate-600">地域に根ざした信頼のリーガルパートナー。</p>
+      </div>
+      <nav class="grid grid-cols-2 gap-2">
+        <a href="services.html" class="hover:underline">業務内容</a>
+        <a href="cases.html" class="hover:underline">事例</a>
+        <a href="about.html" class="hover:underline">事務所概要</a>
+        <a href="contact.html" class="hover:underline">お問い合わせ</a>
+      </nav>
+      <div class="text-slate-500">© 2025 〇〇法律事務所</div>
+    </div>
+  </footer>
+
+  <!-- 共有UIスクリプト（ナビ現在地ハイライト/スムーススクロール/リビール等） -->
+  <script src="script/ui.js"></script>
+</body>
+
+</html>

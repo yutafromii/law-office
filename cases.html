@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>事例紹介｜〇〇法律事務所</title>
+  <meta name="description" content="解決事例を分野別に紹介。法人法務、契約書トラブル、相続・遺言、労務などの実績を掲載。初回相談45分無料。オンライン面談も対応。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;700&family=Inter:wght@400;600;700&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { brand: { 50: '#F6F7FB', 100: '#EDEFF7', 200: '#D3D8EA', 300: '#AEB8D7', 400: '#7C92C2', 500: '#1E3A8A', 600: '#1A2F70', 700: '#15265B', 800: '#101E47', 900: '#0B1534' } },
+          fontFamily: { serif: ['Noto Serif JP', 'serif'], sans: ['Inter', 'system-ui', 'sans-serif'] },
+          boxShadow: { soft: '0 12px 40px rgba(2,6,23,.08)' }
+        }
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer base { html{scroll-behavior:smooth} body{@apply font-serif text-slate-800} }
+    @layer components {
+      .container-1100{@apply max-w-[1100px] mx-auto px-6}
+      .h1{@apply text-3xl md:text-5xl font-semibold}
+      .h2{@apply text-2xl md:text-3xl font-semibold}
+      .lead{@apply text-[15px] md:text-base text-slate-600 leading-relaxed}
+      .btn{@apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded font-medium transition shadow-sm}
+      .btn:hover{@apply -translate-y-0.5 shadow}
+      .btn-brand{@apply bg-brand-700 text-white hover:bg-brand-600}
+      .btn-ghost{@apply border border-slate-300 hover:bg-slate-50}
+      .chip{@apply inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1 rounded-full bg-brand-50 text-brand-700}
+      .card{@apply bg-white border rounded-2xl overflow-hidden transition}
+      .card:hover{@apply -translate-y-0.5 shadow-soft}
+      .nav-link{@apply relative transition-colors}
+      .nav-link::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;@apply bg-brand-700 transition-all}
+      .nav-link:hover::after{width:100%}
+      .nav-link.is-active{@apply text-brand-700 font-semibold}
+      .nav-link.is-active::after{width:100%}
+      .metric{@apply text-2xl md:text-3xl font-semibold text-brand-800}
+      .meta{@apply text-xs text-slate-500}
+    }
+  </style>
+  <!-- 構造化データ（任意） -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"LegalService",
+    "name":"〇〇法律事務所",
+    "url":"cases.html",
+    "areaServed":"JP",
+    "serviceType":["Corporate Law","Contracts","Inheritance","Labor"],
+    "foundingDate":"2018"
+  }
+  </script>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="border-b bg-white sticky top-0 z-50">
+    <div class="container-1100 h-16 flex items-center justify-between">
+      <a href="index.html" class="font-bold text-brand-700">〇〇法律事務所</a>
+      <nav class="hidden md:flex gap-6 text-sm font-sans">
+        <a href="services.html" class="hover:text-brand-700 nav-link">業務内容</a>
+        <a href="cases.html" class="text-brand-700 font-semibold nav-link is-active">事例</a>
+        <a href="about.html" class="hover:text-brand-700 nav-link">事務所概要</a>
+        <a href="contact.html" class="btn btn-brand">お問い合わせ</a>
+      </nav>
+      <button class="md:hidden p-2" aria-label="メニュー">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="container-1100 py-12 md:py-16 reveal">
+      <nav class="text-sm text-slate-500"><a href="index.html" class="hover:underline">ホーム</a> / 事例紹介</nav>
+      <div class="mt-6 grid md:grid-cols-3 gap-8 items-start">
+        <div class="md:col-span-2">
+          <h1 class="h1">解決事例</h1>
+          <p class="mt-3 lead">
+            依頼者さまの了承を得た範囲で、匿名・要点を整理して掲載しています。<br class="hidden md:block" />
+            初動の早さ・具体的な選択肢・実行段階の伴走を重視し、納得感のある着地を目指します。
+          </p>
+          <div class="mt-6 grid grid-cols-3 gap-6 text-center">
+            <div>
+              <div class="metric">120+</div>
+              <div class="meta">累計対応案件</div>
+            </div>
+            <div>
+              <div class="metric">92%</div>
+              <div class="meta">交渉での合意率</div>
+            </div>
+            <div>
+              <div class="metric">2.1ヶ月</div>
+              <div class="meta">平均解決期間</div>
+            </div>
+          </div>
+        </div>
+        <aside class="bg-brand-50/60 border border-brand-100 rounded-2xl p-6">
+          <h2 class="font-semibold">掲載方針</h2>
+          <ul class="mt-2 text-sm text-slate-700 list-disc pl-5 space-y-1">
+            <li>守秘義務に配慮し匿名加工</li>
+            <li>再現性のあるポイントを抜粋</li>
+            <li>特定の結果を保証するものではありません</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Filter -->
+    <section class="container-1100 reveal">
+      <div class="flex flex-wrap items-center gap-2">
+        <button class="btn btn-ghost text-sm" data-filter="all">すべて</button>
+        <button class="btn btn-ghost text-sm" data-filter="corporate">企業法務</button>
+        <button class="btn btn-ghost text-sm" data-filter="contract">契約</button>
+        <button class="btn btn-ghost text-sm" data-filter="inheritance">相続</button>
+        <button class="btn btn-ghost text-sm" data-filter="labor">労務</button>
+      </div>
+    </section>
+
+    <!-- Cards: グリッド -->
+    <section class="container-1100 py-10 md:py-12 reveal">
+      <div id="cases-grid" class="grid md:grid-cols-3 gap-6">
+        <!-- 契約 -->
+        <article class="card group" data-cat="contract">
+          <figure class="aspect-video overflow-hidden">
+            <img src="images/case-contract.jpg" alt="契約書関連トラブル"
+              class="w-full h-full object-cover group-hover:scale-[1.02] transition" />
+          </figure>
+          <div class="p-6">
+            <div class="flex items-center gap-2">
+              <span class="chip">契約</span><span class="meta">IT企業／3ヶ月</span>
+            </div>
+            <h3 class="mt-2 font-semibold">SaaSライセンス契約の責任範囲を是正し、損害賠償リスクを低減</h3>
+            <p class="mt-2 text-sm text-slate-600">一方的な免責条項を再設計。個人情報・可用性・解約条項を調整し、双方納得の合意に到達。</p>
+            <ul class="mt-3 text-sm text-slate-700 list-disc pl-5 space-y-1">
+              <li>ドラフトの赤入れ／代替案の提示</li>
+              <li>DPAの粒度調整と監査対応</li>
+              <li>損害賠償上限：月額×12で合意</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 相続 -->
+        <article class="card group" data-cat="inheritance">
+          <figure class="aspect-video overflow-hidden">
+            <img src="images/case-inheritance.jpg" alt="相続の相談風景"
+              class="w-full h-full object-cover group-hover:scale-[1.02] transition" />
+          </figure>
+          <div class="p-6">
+            <div class="flex items-center gap-2">
+              <span class="chip">相続</span><span class="meta">個人／2ヶ月</span>
+            </div>
+            <h3 class="mt-2 font-semibold">遺産分割の争点整理で対立を回避。公正証書遺言と家族信託で将来リスクも軽減</h3>
+            <p class="mt-2 text-sm text-slate-600">戸籍収集・相続関係説明図・財産目録を迅速整備。次回相続を見据えた受益者連続信託を設計。</p>
+            <ul class="mt-3 text-sm text-slate-700 list-disc pl-5 space-y-1">
+              <li>公正証書遺言の作成支援</li>
+              <li>不動産の名義変更・登記</li>
+              <li>税理士・司法書士と連携</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 企業法務 -->
+        <article class="card group" data-cat="corporate">
+          <figure class="aspect-video overflow-hidden">
+            <img src="images/case-corporate.jpg" alt="スタートアップの会社設立支援"
+              class="w-full h-full object-cover group-hover:scale-[1.02] transition" />
+          </figure>
+          <div class="p-6">
+            <div class="flex items-center gap-2">
+              <span class="chip">企業法務</span><span class="meta">スタートアップ／1.5ヶ月</span>
+            </div>
+            <h3 class="mt-2 font-semibold">会社設立〜初期契約の土台づくりを短期で完了。資金調達前の法務負債を回避</h3>
+            <p class="mt-2 text-sm text-slate-600">定款、取引基本契約、NDA、利用規約の雛形を統一ルールで整備。運用の迷いを排除。</p>
+            <ul class="mt-3 text-sm text-slate-700 list-disc pl-5 space-y-1">
+              <li>定款作成／認証、設立登記</li>
+              <li>標準契約テンプレート一式</li>
+              <li>社内承認フローの簡素化</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 労務（画像は corporate を流用） -->
+        <article class="card group" data-cat="labor">
+          <figure class="aspect-video overflow-hidden">
+            <img src="images/case-corporate.jpg" alt="労務トラブルの相談"
+              class="w-full h-full object-cover group-hover:scale-[1.02] transition" />
+          </figure>
+          <div class="p-6">
+            <div class="flex items-center gap-2">
+              <span class="chip">労務</span><span class="meta">中小企業／2週間</span>
+            </div>
+            <h3 class="mt-2 font-semibold">解雇トラブルを早期合意で収束。就業規則と雇用契約の齟齬を是正</h3>
+            <p class="mt-2 text-sm text-slate-600">懲戒・解雇手続の瑕疵を点検し、リスク最小の合意形成へ。再発防止の仕組みを実装。</p>
+            <ul class="mt-3 text-sm text-slate-700 list-disc pl-5 space-y-1">
+              <li>就業規則・雇用契約の整合性監査</li>
+              <li>是正勧告対応プロトコル作成</li>
+              <li>面談記録・証跡管理の標準化</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 契約（別角度の事例） -->
+        <article class="card group" data-cat="contract">
+          <figure class="aspect-video overflow-hidden">
+            <img src="images/case-contract.jpg" alt="ライセンス契約の交渉"
+              class="w-full h-full object-cover group-hover:scale-[1.02] transition" />
+          </figure>
+          <div class="p-6">
+            <div class="flex items-center gap-2">
+              <span class="chip">契約</span><span class="meta">製造業／1ヶ月</span>
+            </div>
+            <h3 class="mt-2 font-semibold">知財の利用範囲を明確化し、海外ベンダーとのライセンス条件を再交渉</h3>
+            <p class="mt-2 text-sm text-slate-600">二次利用・派生物・サブライセンスの定義を調整。過剰な監査権限を限定して合意。</p>
+            <ul class="mt-3 text-sm text-slate-700 list-disc pl-5 space-y-1">
+              <li>監査頻度・範囲・費用負担を明記</li>
+              <li>準拠法・裁判地の現実解を提案</li>
+              <li>自社標準条項のカバレッジ拡大</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 相続（別角度の事例） -->
+        <article class="card group" data-cat="inheritance">
+          <figure class="aspect-video overflow-hidden">
+            <img src="images/case-inheritance.jpg" alt="遺言執行に関する対応"
+              class="w-full h-full object-cover group-hover:scale-[1.02] transition" />
+          </figure>
+          <div class="p-6">
+            <div class="flex items-center gap-2">
+              <span class="chip">相続</span><span class="meta">個人／1.5ヶ月</span>
+            </div>
+            <h3 class="mt-2 font-semibold">遺言執行者として利害の調整を実施。紛争化を未然に防止</h3>
+            <p class="mt-2 text-sm text-slate-600">金融資産・不動産・事業承継株式の配分を整理し、相続税納付計画とセットで合意。</p>
+            <ul class="mt-3 text-sm text-slate-700 list-disc pl-5 space-y-1">
+              <li>評価方法の共通認識を確立</li>
+              <li>代償分割の現実的な案を提示</li>
+              <li>期限逆算のタスク管理表を共有</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <!-- ページ下部の補助要素：タグと並び替え（ダミー） -->
+      <div class="mt-8 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2">
+          <span class="chip">NDA</span>
+          <span class="chip">DPA</span>
+          <span class="chip">家族信託</span>
+          <span class="chip">就業規則</span>
+          <span class="chip">設立登記</span>
+        </div>
+        <div class="text-sm text-slate-600">※ 個人情報保護のため一部内容を編集しています。</div>
+      </div>
+    </section>
+
+    <!-- Voice -->
+    <section class="bg-slate-50">
+      <div class="container-1100 py-12 md:py-16 grid md:grid-cols-3 gap-6 reveal">
+        <div class="md:col-span-1">
+          <h2 class="h2">お客さまの声</h2>
+        </div>
+        <div class="md:col-span-2 grid gap-6">
+          <blockquote class="card p-6">
+            <p class="leading-relaxed">「専門用語を噛み砕いて説明いただき、経営判断が早くできました。交渉時の落としどころも明確で助かりました。」</p>
+            <footer class="mt-3 meta">IT企業／代表取締役</footer>
+          </blockquote>
+          <blockquote class="card p-6">
+            <p class="leading-relaxed">「相続が複雑で不安でしたが、必要書類から進行表まで整えてくださり、家族の負担が軽くなりました。」</p>
+            <footer class="mt-3 meta">個人／相続ご相談者</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="container-1100 py-12 md:py-16 reveal">
+      <h2 class="h2">よくあるご質問</h2>
+      <div class="mt-6 divide-y border rounded-2xl bg-white overflow-hidden">
+        <details class="p-5 group">
+          <summary class="cursor-pointer font-medium flex items-center justify-between gap-4">
+            初回相談は本当に無料ですか？<span class="meta group-open:hidden">＋</span><span
+              class="meta hidden group-open:inline">−</span>
+          </summary>
+          <p class="mt-2 text-sm text-slate-600">45分まで無料です。以降は料金をご案内の上で継続をご判断いただけます。</p>
+        </details>
+        <details class="p-5 group">
+          <summary class="cursor-pointer font-medium flex items-center justify-between gap-4">
+            オンライン面談は可能ですか？<span class="meta group-open:hidden">＋</span><span
+              class="meta hidden group-open:inline">−</span>
+          </summary>
+          <p class="mt-2 text-sm text-slate-600">Teams/Zoom で実施可能です。資料は事前にメールでお送りください。</p>
+        </details>
+        <details class="p-5 group">
+          <summary class="cursor-pointer font-medium flex items-center justify-between gap-4">
+            顧問契約は月額いくらですか？<span class="meta group-open:hidden">＋</span><span
+              class="meta hidden group-open:inline">−</span>
+          </summary>
+          <p class="mt-2 text-sm text-slate-600">内容と頻度により個別見積です。まずは無料相談でニーズをお聞かせください。</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="bg-gradient-to-br from-white to-brand-50 reveal">
+      <div class="container-1100 py-12 md:py-16 grid md:grid-cols-3 gap-8 items-center">
+        <div class="md:col-span-2">
+          <h2 class="h2">似たお悩みがあれば、まずは無料相談</h2>
+          <p class="mt-2 lead">お急ぎの方は <a href="tel:0312345678" class="underline decoration-2">03-1234-5678</a>
+            へ。オンライン面談可。</p>
+          <form action="contact.html" class="mt-6 grid md:grid-cols-3 gap-3" aria-label="簡易お問い合わせフォーム">
+            <input class="border rounded px-3 py-2 md:col-span-2 font-sans" placeholder="メールアドレス（you@example.com）"
+              aria-label="メールアドレス" />
+            <button class="btn btn-brand font-sans">相談を申し込む</button>
+          </form>
+          <p class="mt-2 text-xs text-slate-500">送信でお問い合わせページへ遷移します。個人情報の取扱いをご確認ください。</p>
+        </div>
+        <aside class="card p-6">
+          <h3 class="font-semibold">関連ページ</h3>
+          <ul class="mt-2 text-sm list-disc pl-5 space-y-1 text-slate-700">
+            <li><a href="services.html" class="link-ux">業務内容</a></li>
+            <li><a href="about.html" class="link-ux">事務所概要</a></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t">
+    <div class="container-1100 py-10 grid md:grid-cols-3 gap-8 text-sm">
+      <div>
+        <a class="font-semibold tracking-wide">〇〇法律事務所</a>
+        <p class="mt-2 text-slate-600">地域に根ざした信頼のリーガルパートナー。</p>
+      </div>
+      <nav class="grid grid-cols-2 gap-2">
+        <a href="services.html" class="hover:underline">業務内容</a>
+        <a href="cases.html" class="hover:underline">事例</a>
+        <a href="about.html" class="hover:underline">事務所概要</a>
+        <a href="contact.html" class="hover:underline">お問い合わせ</a>
+      </nav>
+      <div class="text-slate-500">© 2025 〇〇法律事務所</div>
+    </div>
+  </footer>
+
+  <!-- 共有UI（フィルター/リビールなど） -->
+  <script>
+      // 分類フィルター
+      (() => {
+        const buttons = document.querySelectorAll('[data-filter]');
+        const cards = document.querySelectorAll('#cases-grid [data-cat]');
+        buttons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const target = btn.dataset.filter;
+            buttons.forEach(b => b.classList.remove('bg-brand-700', 'text-white'));
+            btn.classList.add('bg-brand-700', 'text-white');
+            cards.forEach(c => {
+              const show = (target === 'all') || c.dataset.cat === target;
+              c.style.display = show ? '' : 'none';
+            });
+          });
+        });
+      })();
+  </script>
+  <script src="script/ui.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>送信完了｜〇〇法律事務所</title>
+  <meta name="description" content="お問い合わせありがとうございます。送信を受け付けました。担当者より折り返しご連絡いたします。" />
+
+  <!-- OGP -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="送信完了｜〇〇法律事務所">
+  <meta property="og:description" content="お問い合わせありがとうございます。担当者より折り返しご連絡します。">
+  <meta property="og:image" content="images/ogp-law.jpg">
+  <meta property="og:url" content="thanks.html">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;700&family=Inter:wght@400;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#F6F7FB', 100: '#EDEFF7', 200: '#D3D8EA', 300: '#AEB8D7', 400: '#7C92C2',
+              500: '#1E3A8A', 600: '#1A2F70', 700: '#15265B', 800: '#101E47', 900: '#0B1534'
+            },
+            accent: { 50: '#FFF8E6', 200: '#F6E4B2', 400: '#E5C971', 600: '#D4AF37' }
+          },
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'], serif: ['Noto Serif JP', 'serif'] },
+          boxShadow: { soft: '0 12px 40px rgba(2,6,23,.10)' }
+        }
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer base {
+      html{scroll-behavior:smooth}
+      body{@apply font-serif text-slate-800}
+    }
+    @layer components {
+      .container-1100{@apply max-w-[1100px] mx-auto px-6}
+      .btn{@apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded font-medium text-center transition shadow-sm}
+      .btn:hover{@apply -translate-y-0.5 shadow}
+      .btn:focus-visible{@apply ring-2 ring-brand-700 ring-offset-2}
+      .btn-brand{@apply bg-brand-700 text-white hover:bg-brand-600}
+      .btn-ghost{@apply border border-slate-300 hover:bg-slate-50}
+      .card{@apply bg-white border rounded-2xl p-8 md:p-10 shadow-sm}
+      .nav-link{@apply relative transition-colors}
+      .nav-link::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;@apply bg-brand-700 transition-all}
+      .nav-link:hover::after{width:100%}
+      .nav-link.is-active{@apply text-brand-700 font-semibold}
+      .nav-link.is-active::after{width:100%}
+      .lead{@apply text-[15px] md:text-base text-slate-600 leading-relaxed}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Skip link -->
+  <a href="#main"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 bg-slate-900 text-white px-3 py-2 rounded">本文へスキップ</a>
+
+  <!-- Top bar -->
+  <div class="bg-brand-900 text-white text-xs">
+    <div class="container-1100 py-2 flex flex-wrap items-center justify-between gap-3">
+      <div class="opacity-90">平日 9:00–18:00 / オンライン面談可</div>
+      <div class="flex items-center gap-4">
+        <a href="tel:0312345678" class="inline-flex items-center gap-2 hover:opacity-90">TEL 03-1234-5678</a>
+        <a href="contact.html" class="btn btn-ghost bg-white/5 border-white/20 text-white">無料相談予約</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-white/85 backdrop-blur border-b">
+    <div class="container-1100 h-16 flex items-center justify-between">
+      <a href="index.html" class="font-bold tracking-wide text-brand-800">〇〇法律事務所</a>
+      <button class="md:hidden p-2" aria-label="メニューを開く" data-menu-btn>☰</button>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-sans" data-menu>
+        <a href="services.html" class="nav-link">業務内容</a>
+        <a href="cases.html" class="nav-link">事例</a>
+        <a href="about.html" class="nav-link">事務所概要</a>
+        <a href="contact.html" class="btn btn-brand">お問い合わせ</a>
+      </nav>
+    </div>
+    <div class="md:hidden hidden border-t" data-drawer>
+      <div class="px-6 py-4 flex flex-col gap-3 text-sm">
+        <a href="services.html" class="py-1">業務内容</a>
+        <a href="cases.html" class="py-1">事例</a>
+        <a href="about.html" class="py-1">事務所概要</a>
+        <a href="contact.html" class="py-2 rounded bg-brand-700 text-white text-center">お問い合わせ</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Thank you -->
+    <section class="bg-gradient-to-br from-brand-50 via-white to-white">
+      <div class="container-1100 py-12 md:py-16">
+        <nav class="text-sm text-slate-500"><a href="index.html" class="hover:underline">ホーム</a> / 送信完了</nav>
+
+        <div class="mt-6 grid md:grid-cols-2 gap-10 items-center">
+          <div class="card" role="status" aria-live="polite" id="thanksCard">
+            <div class="w-14 h-14 rounded-full bg-green-100 text-green-700 grid place-items-center text-2xl"
+              aria-hidden="true">✓</div>
+            <h1 class="mt-4 text-2xl md:text-3xl font-semibold">お問い合わせを受け付けました</h1>
+            <p class="mt-2 lead">ありがとうございます。内容を確認のうえ、<b>1～2営業日以内</b>に担当よりご連絡いたします。<br />お急ぎの方は <a href="tel:0312345678"
+                class="underline decoration-accent-600 decoration-2">03-1234-5678</a> までお電話ください。</p>
+
+            <div class="mt-4 text-sm text-slate-600">
+              <ul class="list-disc pl-5 space-y-1">
+                <li>自動返信メール（控え）をお送りしています。届かない場合は迷惑メールをご確認ください。</li>
+                <li>送信内容の修正は、再度フォームからお送りいただくか、お電話にてお知らせください。</li>
+              </ul>
+            </div>
+
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a href="index.html" class="btn btn-brand" id="backHome">TOPへ戻る <span class="text-xs opacity-80"
+                  id="countdown">(5)</span></a>
+              <a href="contact.html" class="btn btn-ghost">もう一件相談する</a>
+              <a href="services.html" class="btn btn-ghost">業務内容を見る</a>
+            </div>
+          </div>
+
+          <figure class="aspect-[4/3] rounded-2xl overflow-hidden border shadow-sm">
+            <img src="images/thanks-hero.jpg" alt="安心して相談する様子のイメージ写真" class="w-full h-full object-cover" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tips / 次アクション -->
+    <section class="container-1100 py-10 md:py-12">
+      <div class="grid md:grid-cols-3 gap-6">
+        <article class="card">
+          <h2 class="font-semibold">オンライン面談の準備</h2>
+          <p class="mt-2 lead">Zoom/Teams のリンクは担当よりお送りします。事前に通信環境をご確認ください。</p>
+        </article>
+        <article class="card">
+          <h2 class="font-semibold">資料共有のお願い</h2>
+          <p class="mt-2 lead">契約書ドラフトや関係図などがあれば、事前にお送りいただくと初回がスムーズです。</p>
+        </article>
+        <article class="card">
+          <h2 class="font-semibold">プライバシーについて</h2>
+          <p class="mt-2 lead">いただいた情報は相談対応の目的に限り利用します。<a href="#"
+              class="underline decoration-slate-300 underline-offset-4 hover:decoration-brand-700">プライバシーポリシー</a></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t">
+    <div class="container-1100 py-10 grid md:grid-cols-3 gap-8 text-sm">
+      <div>
+        <a class="font-semibold tracking-wide">〇〇法律事務所</a>
+        <p class="mt-2 text-slate-600">地域に根ざした信頼のリーガルパートナー。</p>
+      </div>
+      <nav class="grid grid-cols-2 gap-2">
+        <a href="services.html" class="hover:underline">業務内容</a>
+        <a href="cases.html" class="hover:underline">事例</a>
+        <a href="about.html" class="hover:underline">事務所概要</a>
+        <a href="contact.html" class="hover:underline">お問い合わせ</a>
+      </nav>
+      <div class="text-slate-500">© 2025 〇〇法律事務所</div>
+    </div>
+  </footer>
+
+  <!-- 共通UI（モバイルメニュー等） -->
+  <script src="script/ui.js"></script>
+
+  <!-- カウントダウン & 自動リダイレクト -->
+  <script>
+      (function () {
+        const secStart = 5;
+        const countdown = document.getElementById('countdown');
+        const backHome = document.getElementById('backHome');
+
+        let left = secStart;
+        const timer = setInterval(() => {
+          left -= 1;
+          if (countdown) countdown.textContent = `(${left})`;
+          if (left <= 0) {
+            clearInterval(timer);
+            location.href = 'index.html';
+          }
+        }, 1000);
+
+        // ユーザーがリンクをクリックしたら手動遷移を優先
+        backHome?.addEventListener('click', () => clearInterval(timer));
+
+        // 画面読み込み後、完了カードへフォーカス
+        window.addEventListener('load', () => {
+          document.getElementById('thanksCard')?.focus?.();
+        });
+      })();
+  </script>
+</body>
+
+</html>
